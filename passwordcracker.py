@@ -1,5 +1,6 @@
 import itertools
 import string
+import getpass
 import time
 import multiprocessing
 from tqdm import tqdm
@@ -154,7 +155,10 @@ def start_brute_force(target_password):
     print("")
     use_dictionary = input("Use dictionary attack? (y/n): ").lower()
     if use_dictionary == "y":
-        wordlist_file = r"C:\Users\prady\OneDrive\Documents\rockyou.txt"
+        wordlist_file = (
+            input("Path to wordlist (default rockyou.txt): ").strip()
+            or "rockyou.txt"
+        )
         result = dictionary_attack(target_password, wordlist_file)
         if result:
             print("")
@@ -190,5 +194,5 @@ def start_brute_force(target_password):
 
 # Example usage
 if __name__ == "__main__":
-    target_password = input("Enter your password")  # take user input password
+    target_password = getpass.getpass("Enter the target password: ")
     start_brute_force(target_password)

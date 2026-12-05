@@ -157,8 +157,8 @@ cython_debug/
 # Ignore large text file
 rockyou.txt
 
-# Ignore all text files in the root directory
-*.txt
+# Ignore the large wordlist, but keep requirements.txt and similar tracked
+/rockyou.txt
 
 # Ignore a folder of large files
 /large_datasets/
